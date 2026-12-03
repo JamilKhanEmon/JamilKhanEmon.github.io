@@ -3,38 +3,34 @@ import Headroom from "react-headroom";
 import "./Header.scss";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
 import StyleContext from "../../contexts/StyleContext";
-import {
-  greeting,
-  workExperiences,
-  skillsSection,
-  openSource,
-  bigProjects,
-  blogSection,
-  talkSection,
-  achievementSection,
-  resumeSection,
-  educationInfo
-} from "../../portfolio";
+import {bigProjects, achievementSection} from "../../portfolio";
 
 function Header() {
-  const {isDark} = useContext(StyleContext);
-  const viewExperience = workExperiences.display;
-  const viewOpenSource = openSource.display;
-  const viewSkills = skillsSection.display;
+  const {
+    isDark,
+    activeRoom = "study",
+    setActiveRoom,
+    setShowExitModal
+  } = useContext(StyleContext);
+
   const viewAchievement = achievementSection.display;
-  const viewBlog = blogSection.display;
-  const viewTalks = talkSection.display;
-  const viewResume = resumeSection.display;
-  const viewEducation = educationInfo && educationInfo.display;
   const viewProjects = bigProjects && bigProjects.display;
+
+  const handleRoomNav = roomId => {
+    if (setActiveRoom) setActiveRoom(roomId);
+    const studioEl = document.getElementById("studio-hero");
+    if (studioEl) studioEl.scrollIntoView({behavior: "smooth"});
+  };
 
   return (
     <Headroom>
       <header className={isDark ? "dark-menu header" : "header"}>
-        <a href="/" className="logo">
-          <span className="grey-color"> &lt;</span>
-          <span className="logo-name">{greeting.username}</span>
-          <span className="grey-color">/&gt;</span>
+        <a href="/" className="logo studio-wordmark">
+          <span className="wordmark-text">jamil.</span>
+          <span className="online-badge">
+            <span className="online-dot" />
+            Online
+          </span>
         </a>
         <input className="menu-btn" type="checkbox" id="menu-btn" />
         <label
@@ -45,29 +41,42 @@ function Header() {
           <span className={isDark ? "navicon navicon-dark" : "navicon"}></span>
         </label>
         <ul className={isDark ? "dark-menu menu" : "menu"}>
-          {viewSkills && (
-            <li>
-              <a href="#skills">Skills</a>
-            </li>
-          )}
-          {viewEducation && (
-            <li>
-              <a href="#education">Education</a>
-            </li>
-          )}
-          {viewExperience && (
-            <li>
-              <a href="#experience">Work Experiences</a>
-            </li>
-          )}
+          <li>
+            <button
+              type="button"
+              className={`nav-room-btn ${
+                activeRoom === "study" ? "active" : ""
+              }`}
+              onClick={() => handleRoomNav("study")}
+            >
+              Study
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              className={`nav-room-btn ${
+                activeRoom === "bedroom" ? "active" : ""
+              }`}
+              onClick={() => handleRoomNav("bedroom")}
+            >
+              Bedroom
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              className={`nav-room-btn ${
+                activeRoom === "balcony" ? "active" : ""
+              }`}
+              onClick={() => handleRoomNav("balcony")}
+            >
+              Balcony
+            </button>
+          </li>
           {viewProjects && (
             <li>
               <a href="#projects">Projects</a>
-            </li>
-          )}
-          {viewOpenSource && (
-            <li>
-              <a href="#opensource">Open Source</a>
             </li>
           )}
           {viewAchievement && (
@@ -75,23 +84,17 @@ function Header() {
               <a href="#publications">Publications</a>
             </li>
           )}
-          {viewBlog && (
-            <li>
-              <a href="#blogs">Blogs</a>
-            </li>
-          )}
-          {viewTalks && (
-            <li>
-              <a href="#talks">Talks</a>
-            </li>
-          )}
-          {viewResume && (
-            <li>
-              <a href="#resume">Resume</a>
-            </li>
-          )}
           <li>
-            <a href="#contact">Contact Me</a>
+            <a href="#contact">Contact</a>
+          </li>
+          <li>
+            <button
+              type="button"
+              className="nav-exit-btn"
+              onClick={() => setShowExitModal && setShowExitModal(true)}
+            >
+              Exit
+            </button>
           </li>
           <li>
             {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}

@@ -15,6 +15,9 @@ import Education from "./education/Education";
 import ScrollToTopButton from "./topbutton/Top";
 import ChatBot from "../components/chatBot/ChatBot";
 import SpiderWebBackground from "../components/spiderWebBackground/SpiderWebBackground";
+import PersonalStudioHero from "../components/personalStudio/PersonalStudioHero";
+import ModeTogglePill from "../components/modeToggle/ModeTogglePill";
+import MachineView from "../components/machineView/MachineView";
 import Twitter from "./twitter-embed/twitter";
 import Profile from "./profile/Profile";
 import SplashScreen from "./splashScreen/SplashScreen";
@@ -36,6 +39,9 @@ const Main = () => {
   );
   const [isShowingSplashAnimation, setIsShowingSplashAnimation] =
     useState(true);
+  const [mode, setMode] = useState("human");
+  const [activeRoom, setActiveRoom] = useState("study");
+  const [showExitModal, setShowExitModal] = useState(false);
   const [isAdminRoute, setIsAdminRoute] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -69,8 +75,23 @@ const Main = () => {
   };
 
   return (
-    <div className={isDark ? "dark-mode app-shell" : "light-mode app-shell"}>
-      <StyleProvider value={{isDark: isDark, changeTheme: changeTheme}}>
+    <div
+      className={`${isDark ? "dark-mode" : "light-mode"} app-shell ${
+        mode === "machine" ? "machine-active" : ""
+      }`}
+    >
+      <StyleProvider
+        value={{
+          isDark: isDark,
+          changeTheme: changeTheme,
+          mode,
+          setMode,
+          activeRoom,
+          setActiveRoom,
+          showExitModal,
+          setShowExitModal
+        }}
+      >
         <PortfolioProvider>
           <SpiderWebBackground />
           <div className="portfolio-content">
@@ -86,21 +107,39 @@ const Main = () => {
             ) : (
               <>
                 <Header />
-                <Greeting />
-                <Skills />
-                <StackProgress />
-                <Education />
-                <WorkExperience />
-                <Projects />
-                <StartupProject />
-                <Achievement />
-                <Blogs />
-                <Talks />
-                <Twitter />
-                <Podcast />
-                <Profile />
-                <Footer />
+                {mode === "machine" ? (
+                  <MachineView
+                    activeRoom={activeRoom}
+                    onSwitchHuman={() => setMode("human")}
+                  />
+                ) : (
+                  <>
+                    <div id="studio-hero">
+                      <PersonalStudioHero
+                        activeRoom={activeRoom}
+                        onSelectRoom={setActiveRoom}
+                        showExitModal={showExitModal}
+                        onToggleExitModal={setShowExitModal}
+                      />
+                    </div>
+                    <Greeting />
+                    <Skills />
+                    <StackProgress />
+                    <Education />
+                    <WorkExperience />
+                    <Projects />
+                    <StartupProject />
+                    <Achievement />
+                    <Blogs />
+                    <Talks />
+                    <Twitter />
+                    <Podcast />
+                    <Profile />
+                    <Footer />
+                  </>
+                )}
                 <ScrollToTopButton />
+                <ModeTogglePill mode={mode} onChangeMode={setMode} />
                 <ChatBot />
               </>
             )}

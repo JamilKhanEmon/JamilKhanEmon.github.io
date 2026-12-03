@@ -1,0 +1,151 @@
+.machine-view {
+  position: relative;
+  min-height: 100vh;
+  padding: 2.5rem 5% 6rem;
+  font-family: "JetBrains Mono", monospace;
+  color: #e2e8f0;
+}
+
+.machine-grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+      rgba(99, 102, 241, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+  background-size: 34px 34px;
+  z-index: 0;
+}
+
+.machine-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.machine-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px dashed rgba(0, 229, 255, 0.4);
+  border-radius: 12px;
+  background: rgba(11, 15, 25, 0.82);
+
+  h1 {
+    font-size: 1.55rem;
+    margin: 6px 0 8px;
+    color: #ffffff;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    max-width: 620px;
+    line-height: 1.55;
+  }
+}
+
+.machine-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #00e5ff;
+}
+
+.machine-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.machine-btn {
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &.primary {
+    background: #6366f1;
+    border: 1px solid #6366f1;
+    color: #ffffff;
+    &:hover {
+      background: #4f46e5;
+    }
+  }
+
+  &.ghost {
+    background: transparent;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #e2e8f0;
+    &:hover {
+      border-color: #00e5ff;
+      color: #00e5ff;
+    }
+  }
+}
+
+.machine-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.machine-filter-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  background: rgba(15, 23, 42, 0.75);
+  color: #94a3b8;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.active {
+    background: rgba(0, 229, 255, 0.16);
+    border-color: #00e5ff;
+    color: #00e5ff;
+  }
+}
+
+.machine-blueprint {
+  border-radius: 12px;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: rgba(11, 15, 25, 0.92);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.machine-terminal-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+  font-size: 0.74rem;
+  color: #10b981;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.machine-pre {
+  margin: 0;
+  padding: 1.25rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  overflow-x: auto;
+  max-height: 62vh;
+  text-align: left;
+}
