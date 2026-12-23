@@ -1,0 +1,154 @@
+% =====================================================================
+%  2-PAGE ATS-FRIENDLY CV | Md. Jamil Khan
+%  Single column, no tables, no icons, no photo. Compile with pdflatex.
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=0.58in,right=0.58in,top=0.46in,bottom=0.46in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\definecolor{accent}{RGB}{12,58,115}
+\definecolor{subtle}{RGB}{70,78,88}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent]{hyperref}
+
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=2em
+
+\titleformat{\section}{\normalsize\bfseries\color{accent}}{}{0pt}{\MakeUppercase}[\vspace{-5pt}\color{accent}\rule{\linewidth}{0.55pt}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\setlist[itemize]{leftmargin=1.15em,itemsep=1.5pt,topsep=2pt,parsep=0pt,before=\raggedright}
+
+\newcommand{\role}[4]{%
+  \textbf{#1} \hfill \textbf{#2}\\%
+  \textit{#3} {\color{subtle}\textbar{} #4}\par%
+}
+
+\hypersetup{
+  pdftitle={Md. Jamil Khan - AI Engineer and Data Scientist},
+  pdfauthor={Md. Jamil Khan},
+  pdfkeywords={AI Engineer, Data Scientist, Machine Learning Engineer, Full Stack AI Engineer, Applied Statistics, Time-Series Forecasting, Predictive Maintenance, IoT, Industrial IoT, MQTT, ESP32, Modbus, Deep Learning, Feature Engineering, Explainable AI, SHAP, LIME, PyTorch, TensorFlow, Scikit-learn, LightGBM, XGBoost, Pandas, Computer Vision, Swin Transformer, YOLO, LLM, RAG, Agentic AI, LangGraph, CrewAI, FastAPI, Next.js, TypeScript, PostgreSQL, TimescaleDB, ERP, HRM, CRM, Multi-Tenant SaaS, Cybersecurity, OWASP, WAF, Docker, CI/CD, AWS}
+}
+
+\begin{document}
+\frenchspacing
+
+% ==================== HEADER ====================
+\begin{center}
+  {\LARGE \textbf{MD. JAMIL KHAN}}\\[3pt]
+  {\normalsize\bfseries\color{accent} AI Engineer \& Data Scientist}\\[4pt]
+  {\small Dhaka, Bangladesh \ \textbar{}\ \href{tel:+8801760413449}{+880 1760 413449} \ \textbar{}\ \href{mailto:jamilkhanemon@gmail.com}{jamilkhanemon@gmail.com}}\\[1.5pt]
+  {\small \href{https://linkedin.com/in/jamilkhanemon}{linkedin.com/in/jamilkhanemon} \ \textbar{}\ \href{https://github.com/JamilKhanEmon}{github.com/JamilKhanEmon} \ \textbar{}\ \href{https://jamilkhanemon.github.io}{jamilkhanemon.github.io}}
+\end{center}
+
+% ==================== SUMMARY ====================
+\section{Professional Summary}
+{\raggedright
+AI Engineer and Data Scientist with nearly 2 years of experience across production AI systems, empirical machine learning research, and full-stack enterprise software. Published ML/DL researcher (Q2 SCI/Scopus, arXiv) currently pursuing an M.Sc. in Applied Statistics and Data Science. Proven track record delivering statistical modeling, time-series anomaly detection, deep computer vision, and Explainable AI (SHAP, LIME), alongside multi-tenant SaaS, Agentic RAG, Voice AI, Industrial IoT, and enterprise ERP/HRM/CRM platforms using Python, PyTorch, FastAPI, Next.js, and PostgreSQL.\par}
+
+% ==================== CORE SKILLS ====================
+\section{Core Skills}
+\begin{itemize}
+  \item \textbf{Data Science \& ML:} Python, SQL, Pandas, NumPy, SciPy, Scikit-learn, XGBoost, LightGBM, CatBoost, PCA, CUSUM, SHAP, LIME
+  \item \textbf{Deep Learning \& Vision:} PyTorch, TensorFlow, Swin Transformer, ResNet, CNN, YOLO11, OpenCV, EasyOCR, ANPR
+  \item \textbf{LLM, RAG \& Voice AI:} LangChain, LangGraph, CrewAI, RAG, MCP, OpenAI, Gemini, Ollama, pgvector, Pinecone, Twilio, Telnyx, ElevenLabs
+  \item \textbf{Backend, IoT \& Automation:} FastAPI, Node.js, Laravel (PHP), REST APIs, WebSockets, MQTT, ESP32/Modbus, Asyncio, SQLAlchemy, n8n, Playwright
+  \item \textbf{Frontend \& Databases:} Next.js, React, TypeScript, JavaScript, Tailwind CSS, PostgreSQL, TimescaleDB, MySQL, MongoDB, Redis, Supabase
+  \item \textbf{Enterprise \& AppSec:} Multi-Tenant SaaS, ERP/HRM/CRM Architecture, RBAC, JWT/2FA, OWASP API Security, Reverse-Proxy WAF, Stripe, Paddle
+  \item \textbf{DevOps \& Cloud:} Docker, Docker Compose, GitHub Actions (CI/CD), Nginx, Linux, AWS EC2, Azure/VPS
+\end{itemize}
+
+% ==================== WORK EXPERIENCE ====================
+\section{Work Experience}
+
+\role{Artificial Intelligence Engineer (Full Stack)}{Jul 2026 -- Present}{Nibiz Soft}{Uttara, Dhaka, Bangladesh (On-site)}
+\begin{itemize}
+  \item Architected and customized production ERP and HRM modules covering inventory, procurement, invoicing, order and courier fulfillment, attendance, approval workflows, and multi-role RBAC dashboards.
+  \item Curated visual datasets and trained custom YOLO, OpenCV, and OCR models from scratch to deploy an AI CCTV \& Smart Toll System featuring real-time vehicle detection, ANPR plate recognition, and automated toll billing.
+  \item Built internal RAG assistants, automated website/SEO data pipelines, predictive lead scoring, and voice/email outreach services integrated with FastAPI and PostgreSQL.
+  \item Owned database schema design, query optimization, and containerized Linux VPS deployments using Docker Compose, Nginx, and GitHub Actions CI/CD.
+\end{itemize}
+
+\vspace{4pt}
+\role{AI Engineer}{Nov 2025 -- Jun 2026}{Softvence}{Dhaka, Bangladesh (On-site)}
+\begin{itemize}
+  \item Engineered production multi-agent workflows and RAG pipelines for international clients using LangGraph, CrewAI, LangChain, GPT-4o, Gemini, and Groq across pgvector, Pinecone, and FAISS with LangSmith monitoring.
+  \item Built a multi-tenant conversational AI platform supporting 15+ specialized agents across 4 messaging channels, including a multimodal WhatsApp booking assistant handling text, audio, and OCR document inputs.
+  \item Designed event-driven n8n automations and scheduled background workers across 5+ REST APIs and webhooks for appointment booking, support ticket triage, and CRM sync, deployed on AWS EC2 via Docker and CI/CD.
+\end{itemize}
+
+\vspace{4pt}
+\role{Graduate Research Assistant (Data Science \& Deep Learning)}{Oct 2024 -- May 2025}{Metropolitan University}{Sylhet, Bangladesh}
+\begin{itemize}
+  \item Processed and harmonized multi-region clinical cohorts and 58,885+ histopathology images, executing statistical correlation analysis, missing-value imputation, outlier treatment, Chi-square feature selection, and PCA.
+  \item Trained and benchmarked hybrid Vision Transformer (Swin + ResNet50), 1D CNN, and gradient-boosted ensemble models in PyTorch and TensorFlow, validating diagnostic predictions with SHAP, LIME, and occlusion sensitivity.
+  \item Co-authored peer-reviewed studies published in a Q2 SCI/Scopus journal (CMC) and arXiv, achieving state-of-the-art classification accuracy across medical benchmarks.
+\end{itemize}
+
+% ==================== RESEARCH PUBLICATIONS ====================
+\section{Research Publications}
+
+\textbf{\href{https://www.techscience.com/cmc/online/detail/22560}{Harmonization of Heart Disease Dataset for Accurate Diagnosis: A Machine Learning Approach Enhanced by Feature Engineering}}\\
+\textit{CMC: Computers, Materials \& Continua (Q2, SCI, Scopus)} \hfill \textbf{Mar 2025 \textbar{} \href{https://www.techscience.com/cmc/online/detail/22560}{Published Paper}}
+\begin{itemize}
+  \item Harmonized multi-cohort clinical datasets through statistical EDA, missing-value imputation, outlier filtering, feature interaction engineering, Chi-square selection, and PCA (retaining 95\% variance).
+  \item Evaluated RF, XGBoost, LightGBM, CatBoost, SVM, MLP, ensemble learners, and 1D CNN; achieved 96.36\% accuracy and 99.51\% specificity, improving diagnostic accuracy by +7\% over baseline.
+\end{itemize}
+
+\vspace{3.5pt}
+\textbf{\href{https://arxiv.org/abs/2604.09468}{DSVTLA: Deep Swin Vision Transformer-Based Transfer Learning Architecture for Multi-Type Cancer Histopathological Cancer Image Classification}}\\
+\textit{arXiv Preprint (Computer Vision \& Pattern Recognition)} \hfill \textbf{2026 \textbar{} \href{https://arxiv.org/abs/2604.09468}{arXiv:2604.09468}}
+\begin{itemize}
+  \item Designed a hybrid Swin-Base Transformer + ResNet50 transfer-learning architecture in PyTorch across 58,885 images from 5 public cancer datasets, benchmarked against 9 deep learning baselines with LIME and SHAP explainability.
+  \item Achieved 99.23\% test accuracy on breast cancer and up to 100\% test accuracy on lung-colon, kidney, and segmented leukemia datasets.
+\end{itemize}
+
+% ==================== PROJECTS ====================
+\section{Selected Engineering Projects}
+
+\textbf{AI Stackex: Multi-Tenant AI Growth, Omni-Channel CRM \& Voice SaaS} \hfill \textbf{\href{https://app.aistackex.com}{app.aistackex.com}}
+\begin{itemize}
+  \item Architected a schema-isolated multi-tenant SaaS platform with RBAC, JWT/2FA, Fernet-encrypted BYOK credential vault, and automated Paddle subscription lifecycle billing.
+  \item Built a Playwright headless crawler for B2B discovery, website/SEO data extraction, and deduplication, paired with approval-queued LLM email outreach (Gemini, OpenAI, Ollama, SMTP).
+  \item Engineered 1-click Meta OAuth (Facebook, Messenger, Instagram, WhatsApp) with real-time webhooks, comment/DM auto-reply, per-chat AI-to-human handover, and COD order/courier management.
+  \item Integrated a low-latency Gemini Live + Telnyx/Twilio/WhatsApp voice agent grounded in a unified RAG Master Knowledge Base (URL, docs, voice-to-KB), alongside Meta Ads Spy, CAPI, and AI video creative studio.
+  \item \textit{Tech Stack:} Python, FastAPI, SQLAlchemy (Async), PostgreSQL, Redis, WebSockets, Playwright, Next.js 15, React 19, TypeScript, Docker, GitHub Actions.
+\end{itemize}
+
+\vspace{4pt}
+\textbf{Kavach: On-Premise AI Cyber Defense, Reverse-Proxy WAF \& Autonomous SOC} \hfill \textit{On-Premise / Active R\&D}
+\begin{itemize}
+  \item Developing a zero-code inline reverse-proxy WAF and API shield (Active Block and Shadow Monitor modes) mitigating SQLi/XSS, BOLA/IDOR scraping, JWT tampering (\texttt{alg:none}/\texttt{jku}), JA4 bot anomalies, and prompt injection.
+  \item Implemented honeytoken canary records, hash-chained HMAC ledger verification, SHA-256 WORM audit logs, a 12-vector red-team simulator (0\% false positives), and an air-gapped Ollama LLM SOC wallboard in Next.js.
+  \item \textit{Tech Stack:} Node.js, TypeScript, Next.js, Tailwind CSS, Ollama (Local LLM), Server-Sent Events (SSE), HMAC/Scrypt Cryptography.
+\end{itemize}
+
+\vspace{4pt}
+\textbf{InfraPulse AIoT: Industrial \& Healthcare Predictive Telemetry \& Pre-Fire Platform} \hfill \textit{Industrial IoT / Active R\&D}
+\begin{itemize}
+  \item Designing a real-time MQTT and WebSocket telemetry pipeline for ESP32 and RS485 Modbus sensor nodes monitoring 3-phase electrical load, busbar thermal rise, machine vibration, ICU oxygen pressure, and vaccine/blood-bank cold-chain stability across garment factory and hospital profiles.
+  \item Implementing deterministic per-asset baseline calibration with CUSUM change-point detection, FFT vibration spectral features, Isolation Forest anomaly scoring, LightGBM failure prediction, thermal time-to-breach regression, and SHAP root-cause attribution.
+  \item \textit{Tech Stack:} Python, FastAPI, MQTT (Mosquitto), ESP32/Modbus, Scikit-learn, LightGBM, SHAP, SciPy (FFT), PostgreSQL/TimescaleDB, WebSockets, Next.js, TypeScript.
+\end{itemize}
+
+% ==================== EDUCATION ====================
+\section{Education}
+\textbf{M.Sc. in Applied Statistics and Data Science} \hfill \textbf{2026 -- Present}\\
+Jahangirnagar University, Dhaka, Bangladesh\\[3pt]
+\textbf{B.Sc. in Computer Science and Engineering} \hfill \textbf{2021 -- 2025}\\
+Metropolitan University, Sylhet, Bangladesh \hfill \textbf{CGPA: 3.67 / 4.00}
+
+\end{document}

@@ -11,8 +11,6 @@ concurrency:
 
 env:
   CI: false
-  GITHUB_USERNAME: ${{ github.repository_owner }}
-  REACT_APP_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   USE_GITHUB_DATA: "false"
 
 on:
@@ -29,11 +27,29 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
-      - name: Compile LaTeX Resume 📄
-        if: hashFiles('resume/resume.tex') != ''
+      - name: Check if LaTeX source changed without direct PDF upload
+        id: cv_mode
+        run: |
+          CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || echo "")
+          if echo "$CHANGED" | grep -qx "public/jamil_khan.pdf"; then
+            echo "compile_tex=false" >> "$GITHUB_OUTPUT"
+            echo "Direct PDF upload detected in public/jamil_khan.pdf — preserving uploaded PDF."
+          elif echo "$CHANGED" | grep -qx "resume/resume.tex"; then
+            echo "compile_tex=true" >> "$GITHUB_OUTPUT"
+            echo "resume/resume.tex updated — compiling fresh PDF."
+          elif [ ! -f public/jamil_khan.pdf ] && [ -f resume/resume.tex ]; then
+            echo "compile_tex=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "compile_tex=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Compile LaTeX Resume (when resume.tex updated)
+        if: steps.cv_mode.outputs.compile_tex == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: resume.tex
@@ -41,40 +57,34 @@ jobs:
           args: "-pdf -file-line-error -interaction=nonstopmode"
         continue-on-error: true
 
-      - name: Copy Compiled Resume 📋
+      - name: Sync Resume PDFs
         run: |
-          if [ -f resume/resume.pdf ]; then
-            echo "Resume compiled successfully. Copying to public and greeting..."
-            mkdir -p public
+          mkdir -p public
+          if [ "${{ steps.cv_mode.outputs.compile_tex }}" = "true" ] && [ -f resume/resume.pdf ]; then
             cp resume/resume.pdf public/jamil_khan.pdf
-            cp resume/resume.pdf public/resume.pdf
-            cp resume/resume.pdf src/containers/greeting/resume.pdf
-          else
-            echo "resume.pdf not found in resume/ folder, keeping existing fallback jamil_khan.pdf."
+          fi
+          if [ -f public/jamil_khan.pdf ]; then
+            cp public/jamil_khan.pdf public/resume.pdf
           fi
 
-      - name: Setup Node.js 🔧
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 18.x
 
-      - name: Setup Pages 📄
+      - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Install and Build 🔧
-        env:
-          REACT_APP_GROQ_API_KEY: ${{ secrets.REACT_APP_GROQ_API_KEY }}
-          REACT_APP_SUPABASE_URL: ${{ secrets.REACT_APP_SUPABASE_URL }}
-          REACT_APP_SUPABASE_ANON_KEY: ${{ secrets.REACT_APP_SUPABASE_ANON_KEY }}
+      - name: Install and Build
         run: |
           npm install --legacy-peer-deps
           npm run build
 
-      - name: Upload artifact 📦
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./build
 
-      - name: Deploy to GitHub Pages 🚀
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
