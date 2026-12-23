@@ -35,6 +35,7 @@ export default function Main() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    designation: "",
     subject: "",
     message: ""
   });
@@ -94,9 +95,11 @@ export default function Main() {
           body: JSON.stringify({
             name: trimmedName,
             email: trimmedEmail,
+            role_or_organization: formData.designation.trim() || "Not specified",
             _subject:
               formData.subject.trim() ||
               `Portfolio Inquiry from ${trimmedName}`,
+            _template: "table",
             message: trimmedMessage
           })
         }
@@ -106,35 +109,53 @@ export default function Main() {
         setFormState({
           status: "success",
           message:
-            "Thank you — your message has been sent directly to Md. Jamil Khan."
+            "Thank you — your message has been sent directly to jamilkhanemon@gmail.com."
         });
-        setFormData({name: "", email: "", subject: "", message: ""});
+        setFormData({
+          name: "",
+          email: "",
+          designation: "",
+          subject: "",
+          message: ""
+        });
       } else {
         throw new Error(
-          result.message || "Direct form relay could not complete."
+          result.message ||
+            "Could not complete direct submission. Please use 'Compose in Gmail' below."
         );
       }
     } catch (err) {
       setFormState({
         status: "error",
         message:
-          "Could not reach the form relay right now. Click 'Open in Email App' below to send your message directly."
+          (err && err.message) ||
+          "Could not reach the form relay right now. Click 'Compose in Gmail' below to send directly."
       });
     }
   };
 
-  const buildMailtoHref = () => {
+  const buildGmailComposeHref = () => {
     const subj = encodeURIComponent(
-      formData.subject.trim() || "Inquiry via jamilkhanemon.github.io"
+      formData.subject.trim() ||
+        `Portfolio Inquiry${formData.name.trim() ? ` from ${formData.name.trim()}` : ""}`
     );
+    const senderLine = [
+      formData.name.trim(),
+      formData.designation.trim(),
+      formData.email.trim()
+    ]
+      .filter(Boolean)
+      .join(" · ");
     const body = encodeURIComponent(
       formData.message.trim()
-        ? `${formData.message.trim()}\n\n— ${formData.name || ""}${
-            formData.email ? ` (${formData.email})` : ""
-          }`
+        ? `${formData.message.trim()}${senderLine ? `\n\n— ${senderLine}` : ""}`
+        : senderLine
+        ? `\n\n— ${senderLine}`
         : ""
     );
-    return `mailto:${PROFILE.email}?subject=${subj}&body=${body}`;
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      PROFILE.email
+    )}&su=${subj}&body=${body}`;
   };
 
   const cvHref = getCvUrl();
@@ -834,20 +855,38 @@ export default function Main() {
                   </div>
                 </div>
 
-                <div className="form-group">
-                  <label htmlFor="contact-subject" className="form-label">
-                    Subject
-                  </label>
-                  <input
-                    id="contact-subject"
-                    type="text"
-                    className="form-input"
-                    placeholder="Role opportunity / Research collaboration"
-                    value={formData.subject}
-                    onChange={e =>
-                      setFormData({...formData, subject: e.target.value})
-                    }
-                  />
+                <div className="form-row-2">
+                  <div className="form-group">
+                    <label htmlFor="contact-designation" className="form-label">
+                      Designation / Organization
+                    </label>
+                    <input
+                      id="contact-designation"
+                      type="text"
+                      className="form-input"
+                      placeholder="CTO / Recruiter · Company Name"
+                      value={formData.designation}
+                      onChange={e =>
+                        setFormData({...formData, designation: e.target.value})
+                      }
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="contact-subject" className="form-label">
+                      Subject
+                    </label>
+                    <input
+                      id="contact-subject"
+                      type="text"
+                      className="form-input"
+                      placeholder="Role opportunity / Research collaboration"
+                      value={formData.subject}
+                      onChange={e =>
+                        setFormData({...formData, subject: e.target.value})
+                      }
+                    />
+                  </div>
                 </div>
 
                 <div className="form-group">
@@ -876,8 +915,14 @@ export default function Main() {
                       ? "Sending..."
                       : "Send Message"}
                   </button>
-                  <a href={buildMailtoHref()} className="btn-secondary">
-                    Open in Email App
+                  <a
+                    href={buildGmailComposeHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary"
+                  >
+                    <span>Compose in Gmail</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </div>
 
