@@ -2,7 +2,7 @@
   --bg-page: #f8fafc;
   --bg-surface: #ffffff;
   --bg-subtle: #f1f5f9;
-  --bg-nav: rgba(248, 250, 252, 0.86);
+  --bg-nav: rgba(248, 250, 252, 0.88);
   --border-color: #e2e8f0;
   --border-strong: #cbd5e1;
   --text-primary: #0f172a;
@@ -13,19 +13,21 @@
   --accent-soft: rgba(15, 76, 129, 0.08);
   --accent-border: rgba(15, 76, 129, 0.22);
   --live-bg: rgba(16, 185, 129, 0.1);
+  --live-border: rgba(16, 185, 129, 0.26);
   --live-text: #047857;
   --live-dot: #10b981;
   --rnd-bg: rgba(15, 76, 129, 0.08);
+  --rnd-border: rgba(15, 76, 129, 0.22);
   --rnd-text: #0f4c81;
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
-  --shadow-hover: 0 10px 26px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-hover: 0 10px 24px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
 }
 
 [data-theme="dark"] {
   --bg-page: #0b0f17;
   --bg-surface: #111827;
   --bg-subtle: #182234;
-  --bg-nav: rgba(11, 15, 23, 0.86);
+  --bg-nav: rgba(11, 15, 23, 0.88);
   --border-color: #1f2937;
   --border-strong: #334155;
   --text-primary: #f1f5f9;
@@ -36,11 +38,13 @@
   --accent-soft: rgba(96, 165, 250, 0.12);
   --accent-border: rgba(96, 165, 250, 0.28);
   --live-bg: rgba(16, 185, 129, 0.14);
+  --live-border: rgba(52, 211, 153, 0.3);
   --live-text: #34d399;
   --live-dot: #10b981;
   --rnd-bg: rgba(96, 165, 250, 0.14);
+  --rnd-border: rgba(147, 197, 253, 0.28);
   --rnd-text: #93c5fd;
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.28);
   --shadow-hover: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
 }
 
@@ -53,19 +57,38 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 16px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15.5px;
   line-height: 1.65;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  hyphens: none;
+  -webkit-hyphens: none;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 code,
@@ -92,4 +115,11 @@ textarea {
 ::selection {
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 14.75px;
+    line-height: 1.62;
+  }
 }

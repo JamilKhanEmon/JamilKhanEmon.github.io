@@ -9,7 +9,7 @@ export const PROFILE = {
   name: "Md. Jamil Khan",
   shortName: "Jamil Khan",
   role: "AI Engineer & Data Scientist",
-  statusBadge: "M.Sc. in Applied Statistics & Data Science · Open to AI & Data Science Roles",
+  statusBadge: "Open to AI & Data Science Roles",
   location: "Dhaka, Bangladesh",
   email: "jamilkhanemon@gmail.com",
   phone: "+880 1760 413449",
@@ -19,24 +19,24 @@ export const PROFILE = {
   linkedin: "https://linkedin.com/in/jamilkhanemon",
   arxiv: "https://arxiv.org/abs/2604.09468",
   summary:
-    "AI Engineer and Data Scientist with nearly 2 years of experience across production AI systems, empirical machine learning research, and full-stack enterprise software. Published ML/DL researcher (Q2 SCI/Scopus, arXiv) currently pursuing an M.Sc. in Applied Statistics and Data Science at Jahangirnagar University.",
+    "AI Engineer and Data Scientist with nearly two years of experience across production AI systems, empirical machine learning research, and full-stack enterprise software. Published ML and DL researcher (Q2 SCI/Scopus and arXiv), currently pursuing an M.Sc. in Applied Statistics and Data Science at Jahangirnagar University.",
   secondarySummary:
-    "I specialize in statistical data harmonization, time-series anomaly detection, deep computer vision, and Explainable AI (SHAP, LIME), alongside shipping schema-isolated multi-tenant SaaS, Agentic RAG, Voice AI, Industrial IoT, and enterprise ERP/HRM/CRM systems.",
+    "Focused on statistical modeling, time-series anomaly detection, deep computer vision, and Explainable AI (SHAP and LIME), alongside shipping multi-tenant SaaS, Agentic RAG, Voice AI, Industrial IoT, and enterprise ERP, HRM, and CRM platforms.",
   snapshot: [
     {
-      label: "Current Position",
-      value: "AI Engineer (Full Stack) · Nibiz Soft"
+      label: "Current Role",
+      value: "AI Engineer (Full Stack), Nibiz Soft"
     },
     {
-      label: "Graduate Research",
-      value: "M.Sc. Applied Statistics & Data Science · JU"
+      label: "Graduate Study",
+      value: "M.Sc. in Applied Statistics & Data Science, JU"
     },
     {
-      label: "Publications",
-      value: "CMC (Q2, SCI, Scopus) · arXiv · 1 Authored Book"
+      label: "Research Output",
+      value: "CMC (Q2, SCI, Scopus), arXiv & 1 Authored Book"
     },
     {
-      label: "Live Production SaaS",
+      label: "Live SaaS Product",
       value: "app.aistackex.com",
       href: "https://app.aistackex.com"
     }
@@ -54,29 +54,29 @@ export const EXPERIENCES = [
   {
     role: "Artificial Intelligence Engineer (Full Stack)",
     company: "Nibiz Soft",
-    location: "Uttara, Dhaka, Bangladesh · On-site",
+    location: "Uttara, Dhaka (On-site)",
     period: "Jul 2026 – Present",
     logo: nibizLogo,
     highlights: [
-      "Architected and customized production ERP and HRM modules covering inventory, procurement, invoicing, order and courier fulfillment, attendance, approval workflows, and multi-role RBAC dashboards.",
-      "Curated visual datasets and trained custom YOLO, OpenCV, and OCR models from scratch to deploy an AI CCTV & Smart Toll System featuring real-time vehicle detection, ANPR plate recognition, and automated toll billing.",
-      "Built internal RAG assistants, automated website/SEO data pipelines, predictive lead scoring, and voice/email outreach services integrated with FastAPI and PostgreSQL.",
-      "Owned relational schema design, query optimization, and containerized Linux VPS deployments using Docker Compose, Nginx, and GitHub Actions CI/CD."
+      "Architect and customize production ERP and HRM modules covering inventory, procurement, invoicing, order fulfillment, attendance, approval workflows, and RBAC dashboards.",
+      "Curate visual datasets and train custom YOLO, OpenCV, and OCR models from scratch to deploy an AI CCTV and Smart Toll System with real-time vehicle detection, ANPR plate recognition, and automated billing.",
+      "Build internal RAG assistants, automated website and SEO data pipelines, predictive lead scoring, and voice and email engagement services backed by FastAPI and PostgreSQL.",
+      "Manage relational schema design, query optimization, and containerized Linux VPS deployments using Docker Compose, Nginx, and GitHub Actions CI/CD."
     ],
-    tags: ["FastAPI", "Next.js", "PostgreSQL", "YOLO11", "EasyOCR", "ERP/HRM", "Docker", "CI/CD"]
+    tags: ["FastAPI", "Next.js", "PostgreSQL", "YOLO11", "EasyOCR", "ERP & HRM", "Docker", "CI/CD"]
   },
   {
     role: "AI Engineer",
     company: "Softvence",
-    location: "Dhaka, Bangladesh · On-site",
+    location: "Dhaka (On-site)",
     period: "Nov 2025 – Jun 2026",
     logo: softvenceLogo,
     highlights: [
-      "Engineered production multi-agent workflows and RAG pipelines for international clients using LangGraph, CrewAI, LangChain, GPT-4o, Gemini, and Groq across pgvector, Pinecone, and FAISS with LangSmith observability.",
-      "Built a multi-tenant conversational AI platform supporting 15+ specialized agents across 4 messaging channels, including a multimodal WhatsApp booking assistant handling text, audio, and OCR document inputs.",
-      "Designed event-driven n8n automations and scheduled background workers across 5+ REST APIs and webhooks for appointment booking, support ticket triage, and CRM sync, deployed on AWS EC2 via Docker and CI/CD."
+      "Engineered production multi-agent workflows and RAG pipelines for international clients using LangGraph, CrewAI, LangChain, GPT-4o, Gemini, and Groq across pgvector, Pinecone, and FAISS.",
+      "Built a multi-tenant conversational AI platform serving 15+ specialized agents across 4 messaging channels, including a multimodal WhatsApp booking assistant for text, audio, and OCR inputs.",
+      "Automated appointment booking, support ticket triage, and CRM synchronization across 5+ REST APIs and webhooks using n8n and scheduled background workers on AWS EC2."
     ],
-    tags: ["LangGraph", "CrewAI", "RAG", "pgvector", "Pinecone", "n8n", "AWS EC2"]
+    tags: ["LangGraph", "CrewAI", "Agentic RAG", "pgvector", "Pinecone", "n8n", "AWS EC2"]
   },
   {
     role: "Graduate Research Assistant (Data Science & Deep Learning)",
@@ -85,21 +85,21 @@ export const EXPERIENCES = [
     period: "Oct 2024 – May 2025",
     logo: metropolitanLogo,
     highlights: [
-      "Processed and harmonized multi-region clinical cohorts and 58,885+ histopathology images, executing statistical correlation analysis, missing-value imputation, outlier treatment, Chi-square feature selection, and PCA.",
-      "Trained and benchmarked hybrid Vision Transformer (Swin + ResNet50), 1D CNN, and gradient-boosted ensemble models in PyTorch and TensorFlow, validating diagnostic predictions with SHAP, LIME, and occlusion sensitivity.",
-      "Co-authored empirical studies published in a Q2 SCI/Scopus journal (CMC) and arXiv, achieving state-of-the-art classification accuracy across medical benchmarks."
+      "Processed and harmonized multi-region clinical cohorts and 58,885+ histopathology images through statistical EDA, missing-value imputation, outlier filtering, Chi-square selection, and PCA.",
+      "Trained and benchmarked hybrid Vision Transformer (Swin + ResNet50), 1D CNN, and gradient-boosted ensemble models in PyTorch and TensorFlow, validating predictions with SHAP and LIME.",
+      "Co-authored peer-reviewed manuscripts published in a Q2 SCI/Scopus journal (CMC) and arXiv, achieving state-of-the-art diagnostic performance across benchmark datasets."
     ],
     tags: ["PyTorch", "TensorFlow", "Scikit-learn", "Swin Transformer", "SHAP", "LIME", "PCA"]
   },
   {
     role: "Scientific Interview Lead & Research Contributor",
     company: "biggani.org",
-    location: "Remote · Part-time",
+    location: "Remote (Part-time)",
     period: "May 2024 – Apr 2025",
     logo: null,
     highlights: [
-      "Led structured scientific interviews with prominent Bangladeshi and international researchers and professors across emerging computational and scientific fields.",
-      "Analyzed peer-reviewed literature and authored research-backed articles translating complex scientific and data-driven breakthroughs for a wide online readership."
+      "Led structured scientific interviews with prominent Bangladeshi and international researchers and professors across computational and scientific disciplines.",
+      "Reviewed peer-reviewed literature and authored accessible, research-grounded articles for a wide online readership."
     ],
     tags: ["Scientific Communication", "Literature Review", "Research Interviews"]
   }
@@ -107,22 +107,22 @@ export const EXPERIENCES = [
 
 export const PUBLICATIONS = [
   {
-    type: "Peer-Reviewed Journal · Q2 · SCI · Scopus",
+    type: "Peer-Reviewed Journal · Q2 (SCI, Scopus)",
     year: "Mar 2025",
     title:
       "Harmonization of Heart Disease Dataset for Accurate Diagnosis: A Machine Learning Approach Enhanced by Feature Engineering",
     venue: "CMC: Computers, Materials & Continua (Tech Science Press)",
     logo: cmcLogo,
     summary:
-      "Harmonized multi-cohort clinical datasets through statistical EDA, missing-value imputation, outlier filtering, feature interaction engineering, Chi-square selection, and PCA (retaining 95% variance). Benchmarked RF, XGBoost, LightGBM, CatBoost, SVM, MLP, ensemble learners, and 1D CNN.",
+      "Harmonized multi-cohort clinical datasets using statistical EDA, missing-value imputation, outlier treatment, feature interaction engineering, Chi-square selection, and PCA (retaining 95% variance). Benchmarked Random Forest, XGBoost, LightGBM, CatBoost, SVM, MLP, ensemble learners, and 1D CNN.",
     metrics: [
-      "96.36% Diagnostic Accuracy",
+      "96.36% Accuracy",
       "99.51% Specificity",
-      "+7% Gain via Feature Engineering",
+      "+7% Feature Gain",
       "PCA (95% Variance)"
     ],
     url: "https://www.techscience.com/cmc/online/detail/22560",
-    linkLabel: "Read Published Paper",
+    linkLabel: "Read Paper",
     citation:
       "Harmonization of Heart Disease Dataset for Accurate Diagnosis: A Machine Learning Approach Enhanced by Feature Engineering. Computers, Materials & Continua (CMC), Tech Science Press, Mar 2025. https://www.techscience.com/cmc/online/detail/22560"
   },
@@ -131,15 +131,15 @@ export const PUBLICATIONS = [
     year: "2026",
     title:
       "DSVTLA: Deep Swin Vision Transformer-Based Transfer Learning Architecture for Multi-Type Cancer Histopathological Cancer Image Classification",
-    venue: "arXiv Preprint (arXiv:2604.09468 · cs.CV)",
+    venue: "arXiv Preprint (arXiv:2604.09468, cs.CV)",
     logo: null,
     summary:
-      "Designed a hybrid Swin-Base Transformer + ResNet50 transfer-learning framework in PyTorch across 58,885 histopathological images spanning 5 public cancer datasets (breast, oral, lung-colon, kidney, and leukemia), benchmarked against 9 deep learning baselines with LIME, SHAP, and occlusion sensitivity.",
+      "Engineered a hybrid Swin-Base Transformer and ResNet50 transfer-learning framework in PyTorch across 58,885 histopathological images spanning five cancer types (breast, oral, lung-colon, kidney, and leukemia), evaluated against nine deep learning baselines with LIME and SHAP explainability.",
     metrics: [
-      "58,885 Medical Images",
-      "99.23% Breast Cancer Accuracy",
+      "58,885 Images",
+      "99.23% Breast Accuracy",
       "Up to 100% Subset Accuracy",
-      "LIME & SHAP Explainability"
+      "SHAP & LIME XAI"
     ],
     url: "https://arxiv.org/abs/2604.09468",
     linkLabel: "View on arXiv",
@@ -149,38 +149,44 @@ export const PUBLICATIONS = [
 ];
 
 export const AUTHORED_BOOK = {
-  badge: "Authored Computer Science Book · ISBN: 978-9994983711",
+  badge: "Published Textbook · ISBN 978-9994983711",
   year: "2023",
   title: "Learn C Programming: Part One",
   publisher: "Eliva Press",
   cover: elivaBookCover,
   description:
-    "A structured, beginner-focused Computer Science textbook introducing foundational systems programming in C—covering memory model fundamentals, data types, operators, control flow, modular functions, arrays, and pointers with worked examples.",
+    "A structured Computer Science textbook introducing foundational systems programming in C, covering memory fundamentals, data types, operators, control structures, modular functions, arrays, and pointers with practical examples.",
   url: "https://www.elivapress.com/en/book/book-5799919985/",
-  linkLabel: "View Book on Eliva Press"
+  linkLabel: "View on Eliva Press"
 };
 
 export const PROJECTS = [
   {
+    index: "01",
     name: "AI Stackex",
     tagline: "Multi-Tenant AI Growth, Omni-Channel CRM & Autonomous Voice SaaS",
-    status: "Live Production SaaS",
+    status: "Live Production",
     statusTone: "live",
     liveUrl: "https://app.aistackex.com",
-    liveLabel: "app.aistackex.com",
+    liveLabel: "Visit Live App",
     overview:
-      "End-to-end schema-isolated multi-tenant AI SaaS unifying B2B lead discovery, omni-channel social commerce CRM, unified RAG knowledge management, and low-latency autonomous voice agents.",
+      "End-to-end schema-isolated multi-tenant SaaS unifying B2B lead intelligence, omni-channel social commerce CRM, unified RAG knowledge management, and low-latency voice agents.",
     highlights: [
-      "Schema-isolated PostgreSQL multi-tenancy with RBAC, JWT + 2FA authentication, Fernet-encrypted BYOK credential vault, and automated Paddle subscription lifecycle billing.",
-      "Playwright headless B2B crawler for business discovery, website/SEO data extraction, and deduplication paired with human-approved LLM email outreach (Gemini, OpenAI, Ollama, SMTP).",
-      "1-click Meta OAuth across Facebook, Messenger, Instagram, and WhatsApp Business with real-time webhooks, comment/DM auto-reply, per-chat AI-to-human handover, and COD order/courier tracking.",
-      "Low-latency Gemini Live + Telnyx/Twilio/WhatsApp voice calling grounded in a unified RAG Master Knowledge Base (URL scraping, docs, voice-to-KB), alongside Meta Ads Spy, CAPI, and AI video studio."
+      "Schema-isolated PostgreSQL multi-tenancy with RBAC, JWT and 2FA authentication, Fernet-encrypted BYOK vault, and automated Paddle subscription billing.",
+      "Playwright headless crawler for B2B lead discovery, website and SEO auditing, and deduplication paired with approval-queued LLM email outreach.",
+      "One-click Meta OAuth for Facebook, Messenger, Instagram, and WhatsApp with real-time webhooks, comment and DM auto-replies, human handover, and COD courier tracking.",
+      "Low-latency Gemini Live, Telnyx, Twilio, and WhatsApp voice calling grounded in a unified RAG Master Knowledge Base, plus Meta Ads Spy and AI video studio."
     ],
-    architectureFlow: "Next.js 15 / React 19 → FastAPI Async Core → Schema-Isolated PostgreSQL + Redis → Playwright / Meta Graph / Gemini Live SIP",
+    architectureSteps: [
+      "Next.js 15 & React 19",
+      "FastAPI Async Core",
+      "Isolated PostgreSQL & Redis",
+      "Meta Graph & Gemini Live SIP"
+    ],
     stack: [
       "Python",
       "FastAPI",
-      "SQLAlchemy (Async)",
+      "SQLAlchemy",
       "PostgreSQL",
       "Redis",
       "WebSockets",
@@ -193,6 +199,7 @@ export const PROJECTS = [
     ]
   },
   {
+    index: "02",
     name: "Kavach",
     tagline: "On-Premise AI Cyber Defense, Reverse-Proxy WAF & Autonomous SOC",
     status: "On-Premise · Active R&D",
@@ -200,49 +207,60 @@ export const PROJECTS = [
     liveUrl: null,
     liveLabel: null,
     overview:
-      "Air-gapped, zero-egress enterprise API security shield, deception mesh, cryptographic database integrity verifier, and local-LLM Security Operations Center designed for banking and healthcare workloads.",
+      "Air-gapped enterprise API security shield, deception mesh, cryptographic ledger integrity verifier, and local-LLM Security Operations Center built for financial and healthcare systems.",
     highlights: [
-      "Zero-code inline reverse-proxy WAF and API shield (Active Block & 7-Day Shadow Monitor modes) mitigating SQLi/XSS, BOLA/IDOR scraping, JWT tampering (alg:none / jku), JA4 bot anomalies, and prompt injection.",
-      "Honeytoken canary records, hash-chained HMAC database ledger verification, SHA-256 WORM audit blackbox logs, and an air-gapped Ollama LLM incident investigator with a real-time Next.js SOC wallboard.",
-      "Built-in 12-vector automated red-team attack simulator paired with legitimate user traffic replay validating exploit blocking at 0% false positives."
+      "Zero-code inline reverse-proxy WAF and API shield (Active Block and Shadow Monitor modes) defending against SQLi, XSS, BOLA and IDOR scraping, JWT tampering, JA4 bots, and prompt injection.",
+      "Honeytoken canary records, hash-chained HMAC database ledger checks, SHA-256 WORM audit logs, and an air-gapped Ollama LLM investigator with a live Next.js SOC console.",
+      "Automated 12-vector red-team attack simulator paired with legitimate user traffic replay validating exploit blocking with zero false positives."
     ],
-    architectureFlow: "Inline Reverse-Proxy WAF → Deception Canaries + HMAC Ledger Verifier → SHA-256 WORM Blackbox → Local Ollama SOC Console",
+    architectureSteps: [
+      "Inline Reverse-Proxy WAF",
+      "Canaries & HMAC Verifier",
+      "SHA-256 WORM Blackbox",
+      "Air-Gapped Ollama SOC"
+    ],
     stack: [
       "Node.js",
       "TypeScript",
       "Next.js",
       "Tailwind CSS",
-      "Ollama (Local LLM)",
-      "Server-Sent Events (SSE)",
-      "HMAC / Scrypt Cryptography",
-      "OWASP API Security"
+      "Ollama",
+      "SSE Streaming",
+      "HMAC & Scrypt",
+      "OWASP AppSec"
     ]
   },
   {
+    index: "03",
     name: "InfraPulse AIoT",
-    tagline: "Industrial & Healthcare Predictive Telemetry & Pre-Fire Safety Platform",
+    tagline: "Industrial & Healthcare Predictive Telemetry & Pre-Fire Platform",
     status: "Industrial IoT · Active R&D",
     statusTone: "rnd",
     liveUrl: null,
     liveLabel: null,
     overview:
-      "Deterministic statistical and machine-learning IIoT telemetry platform engineered to detect electrical pre-fire faults, compressor/boiler degradation, and cold-chain breaches across garment factories and hospital critical care units.",
+      "Deterministic statistical and machine-learning IIoT platform designed to detect electrical pre-fire faults, compressor and boiler wear, and cold-chain breaches across factories and hospitals.",
     highlights: [
-      "Real-time MQTT and WebSocket ingestion pipeline for ESP32 and RS485 Modbus sensor nodes monitoring 3-phase electrical load, busbar thermal rise, motor vibration, ICU oxygen pressure, and vaccine/blood-bank cold-chain drift.",
-      "Zero-hallucination statistical ML pipeline using per-asset self-calibrating baselines, CUSUM change-point detection, FFT vibration spectral features, Isolation Forest anomaly scoring, and LightGBM failure prediction.",
-      "Linear/exponential thermal time-to-breach forecasting and SHAP root-cause feature attribution for maintenance engineers and Accord/ESG compliance reporting."
+      "Real-time MQTT and WebSocket telemetry pipeline for ESP32 and RS485 Modbus nodes tracking 3-phase load, busbar thermal rise, motor vibration, ICU oxygen pressure, and vaccine cold-chain drift.",
+      "Zero-hallucination statistical pipeline using self-calibrating baselines, CUSUM change-point detection, FFT vibration spectral features, Isolation Forest, and LightGBM failure prediction.",
+      "Thermal time-to-breach regression and SHAP root-cause attribution supporting maintenance teams and automated compliance audits."
     ],
-    architectureFlow: "ESP32 / RS485 Modbus Nodes → Mosquitto MQTT → FastAPI Stream Worker + TimescaleDB → FFT / CUSUM / LightGBM + SHAP Attribution",
+    architectureSteps: [
+      "ESP32 & RS485 Modbus",
+      "Mosquitto MQTT Broker",
+      "FastAPI & TimescaleDB",
+      "FFT, CUSUM & LightGBM + SHAP"
+    ],
     stack: [
       "Python",
       "FastAPI",
-      "MQTT (Mosquitto)",
-      "ESP32 / RS485 Modbus",
+      "MQTT",
+      "ESP32 & Modbus",
       "Scikit-learn",
       "LightGBM",
       "SHAP",
       "SciPy (FFT)",
-      "PostgreSQL / TimescaleDB",
+      "TimescaleDB",
       "WebSockets",
       "Next.js"
     ]
@@ -276,7 +294,7 @@ export const SKILL_CATEGORIES = [
       "TensorFlow",
       "Swin Transformer",
       "ResNet",
-      "1D / 2D CNN",
+      "1D & 2D CNN",
       "Transfer Learning",
       "YOLO11",
       "OpenCV",
@@ -313,9 +331,9 @@ export const SKILL_CATEGORIES = [
       "REST APIs",
       "WebSockets",
       "MQTT",
-      "ESP32 / Modbus",
+      "ESP32 & Modbus",
       "Asyncio",
-      "SQLAlchemy (Async)",
+      "SQLAlchemy",
       "n8n",
       "Playwright",
       "Meta Graph API"
@@ -341,14 +359,14 @@ export const SKILL_CATEGORIES = [
     category: "Enterprise SaaS, AppSec & Cloud",
     items: [
       "Multi-Tenant SaaS",
-      "ERP / HRM / CRM",
+      "ERP, HRM & CRM",
       "RBAC",
-      "JWT / 2FA",
-      "OWASP API Security",
+      "JWT & 2FA",
+      "OWASP Security",
       "Reverse-Proxy WAF",
       "Stripe & Paddle",
       "Docker Compose",
-      "GitHub Actions (CI/CD)",
+      "GitHub Actions",
       "Nginx",
       "Linux VPS",
       "AWS EC2"
@@ -374,6 +392,6 @@ export const EDUCATION = [
     badge: "CGPA: 3.67 / 4.00",
     logo: metropolitanLogo,
     details:
-      "Undergraduate research in medical computer vision and clinical machine learning; recipient of Champion and 2nd Runner-Up honors in inter-university autonomous robotics competitions."
+      "Undergraduate thesis and research in medical computer vision and clinical machine learning. Earned Champion and 2nd Runner-Up honors in inter-university autonomous robotics competitions."
   }
 ];
